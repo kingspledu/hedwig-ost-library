@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEDWIG — Audio Drama OST Master Reference Library (1,000 Cues)</title>
+  <meta name="description" content="1,000-track Audio Drama OST Master Reference Library powered by Google Flow Music (Lyria). Search, filter, stream, compare with M00, and download." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">HDG</div>
+      <div>
+        <h1>HEDWIG OST Master Library</h1>
+        <p class="subtitle">Audio Drama Reference Archive · M00 Original Master Universe</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="stats-pill" id="statsPill">Loading...</div>
+      <button class="btn btn-gold" id="playM00Btn" title="Play Master Theme M00 (C001)">▶ Play M00 Master</button>
+      <a class="btn btn-ghost" href="data/hedwig_ost_catalog.tsv" download>⬇ TSV</a>
+      <a class="btn btn-ghost" href="data/catalog_1000.json" download>⬇ JSON</a>
+    </div>
+  </header>
+
+  <section class="controls-bar">
+    <div class="search-wrap">
+      <input type="search" id="searchInput" placeholder="Search by ID (C034, S004), Korean/English title, scene, emotion, or prompt..." />
+    </div>
+    <div class="filters">
+      <select id="typeFilter">
+        <option value="ALL">All Types (1,000)</option>
+        <option value="BGM">BGM Cues (800)</option>
+        <option value="STINGER">Stingers (200)</option>
+      </select>
+      <select id="phaseFilter">
+        <option value="ALL">All Phases (P1–P5)</option>
+        <option value="P1">P1 Core (70)</option>
+        <option value="P2">P2 Basic (+130)</option>
+        <option value="P3">P3 Standard (+200)</option>
+        <option value="P4">P4 Extended (+350)</option>
+        <option value="P5">P5 Master (+250)</option>
+      </select>
+      <select id="familyFilter">
+        <option value="ALL">All Families</option>
+      </select>
+      <select id="identityFilter">
+        <option value="ALL">All Identity (I1–I3)</option>
+        <option value="I3">I3 Direct (M00 Anchor)</option>
+        <option value="I2">I2 Indirect (Kinship)</option>
+        <option value="I1">I1 Latent (Scene First)</option>
+      </select>
+      <select id="variantFilter">
+        <option value="ALL">All Variants</option>
+      </select>
+      <select id="intensityFilter">
+        <option value="ALL">All Intensity (1–5)</option>
+        <option value="1">Intensity 1 (Subtle)</option>
+        <option value="2">Intensity 2 (Gentle)</option>
+        <option value="3">Intensity 3 (Moderate)</option>
+        <option value="4">Intensity 4 (Strong)</option>
+        <option value="5">Intensity 5 (Peak)</option>
+      </select>
+      <label class="toggle-chip">
+        <input type="checkbox" id="playableOnly" checked />
+        <span>Playable Only</span>
+      </label>
+      <button class="btn btn-ghost btn-sm" id="resetFiltersBtn">Reset</button>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="catalog-pane">
+      <div class="list-header">
+        <span id="resultCount">0 tracks</span>
+        <div class="pagination" id="paginationTop"></div>
+      </div>
+      <div class="track-grid" id="trackGrid"></div>
+      <div class="list-footer">
+        <div class="pagination" id="paginationBottom"></div>
+      </div>
+    </section>
+
+    <aside class="detail-pane" id="detailPane">
+      <div class="detail-empty">
+        <div class="detail-empty-icon">♪</div>
+        <h3>Select a Cue</h3>
+        <p>Click any cue card to inspect its emotional arc, narrative role, English prompt, Flow Music link, and direct M4A download.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="player-bar" id="playerBar">
+    <div class="player-meta">
+      <span class="cue-tag" id="playerCueId">M00</span>
+      <div class="player-titles">
+        <div class="player-title" id="playerTitle">Select a track to play</div>
+        <div class="player-sub" id="playerSub">HEDWIG Audio Drama OST Reference Library</div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button class="icon-btn" id="prevBtn" title="Previous">⏮</button>
+      <button class="icon-btn play-main" id="playPauseBtn" title="Play/Pause">▶</button>
+      <button class="icon-btn" id="nextBtn" title="Next">⏭</button>
+      <button class="icon-btn" id="loopBtn" title="Toggle Loop">🔁</button>
+      <span class="time-label" id="timeCurrent">0:00</span>
+      <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" />
+      <span class="time-label" id="timeDuration">0:00</span>
+    </div>
+    <div class="player-extra">
+      <button class="btn btn-sm btn-ghost" id="abM00Btn" title="Instant A/B compare with M00">A/B M00</button>
+      <input type="range" id="volBar" min="0" max="1" value="0.85" step="0.05" title="Volume" />
+      <a class="btn btn-sm btn-gold" id="playerDlBtn" href="#" download target="_blank" rel="noopener">⬇ M4A</a>
+    </div>
+    <audio id="audioEl" crossorigin="anonymous" preload="metadata"></audio>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
