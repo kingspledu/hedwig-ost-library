@@ -42,7 +42,7 @@ function fmtTime(sec) {
 }
 
 async function init() {
-  const res = await fetch('data/catalog_1000.json');
+  const res = await fetch('data/catalog_1000.json?v=1000');
   allTracks = await res.json();
 
   const readyCount = allTracks.filter(t => t.audio_url).length;
